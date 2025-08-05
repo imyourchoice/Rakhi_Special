@@ -5,43 +5,28 @@ import { Input } from '@/components/ui/input';
 
 type AppState = 'input' | 'photos' | 'greeting';
 
-const photos = [
-  {
-    id: 1,
-    src: "https://images.unsplash.com/photo-1545558014-8692077e9b5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Brother and sister laughing together",
-    className: "w-80 h-64"
-  },
-  {
-    id: 2,
-    src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Siblings sharing a warm hug",
-    className: "w-72 h-80"
-  },
-  {
-    id: 3,
-    src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Childhood brother sister moment",
-    className: "w-76 h-72"
-  },
-  {
-    id: 4,
-    src: "https://images.unsplash.com/photo-1607734834512-1bb9b7fd3399?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Traditional Raksha Bandhan celebration",
-    className: "w-84 h-68"
-  },
-  {
-    id: 5,
-    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Sister tying rakhi on brother's wrist",
-    className: "w-78 h-76"
-  },
-  {
-    id: 6,
-    src: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Strong sibling bond moment",
-    className: "w-80 h-72"
+// This will be dynamically populated with uploaded images
+// For now, using placeholder structure that will be replaced with actual uploaded images
+const getUploadedPhotos = () => {
+  // This function will check for uploaded images in the assets folder
+  // and return them in the proper format
+  try {
+    // We'll populate this dynamically based on uploaded files
+    return [];
+  } catch (error) {
+    console.log('No uploaded images found yet');
+    return [];
   }
+};
+
+// Fallback photos structure for when no images are uploaded yet
+const defaultPhotoStructure = [
+  { id: 1, alt: "Raksha Bandhan celebration 1", className: "w-80 h-64" },
+  { id: 2, alt: "Raksha Bandhan celebration 2", className: "w-72 h-80" },
+  { id: 3, alt: "Raksha Bandhan celebration 3", className: "w-76 h-72" },
+  { id: 4, alt: "Raksha Bandhan celebration 4", className: "w-84 h-68" },
+  { id: 5, alt: "Raksha Bandhan celebration 5", className: "w-78 h-76" },
+  { id: 6, alt: "Raksha Bandhan celebration 6", className: "w-80 h-72" }
 ];
 
 const threadCoordinates = [
