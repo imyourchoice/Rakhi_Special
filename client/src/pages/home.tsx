@@ -176,35 +176,108 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
           >
-            <div className="grid grid-cols-2 gap-8 max-w-lg">
-              {photos.map((photo, index) => (
-                <motion.div
-                  key={photo.id}
-                  initial={{ opacity: 0, scale: 0, rotate: -180 }}
-                  animate={visiblePhotos.includes(photo.id) ? {
-                    opacity: 1,
-                    scale: 1,
-                    rotate: 0
-                  } : {}}
-                  transition={{
-                    duration: 0.6,
-                    ease: "easeOut"
-                  }}
-                  className="relative"
-                >
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-pink-400 p-1">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      className="w-full h-full object-cover rounded-full"
-                    />
-                  </div>
-                  <div className="absolute inset-0 rounded-full border-4 border-pink-400 flex items-center justify-center bg-black/20">
-                    <span className="text-white font-semibold text-sm">Rakhi Photo</span>
-                  </div>
-                </motion.div>
-              ))}
+            {/* Animated connecting lines */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 400 600">
+              <motion.path
+                d="M 150 200 C 200 250, 250 150, 300 200 C 350 250, 200 350, 150 400 C 100 450, 300 450, 300 500"
+                stroke="url(#gradient)"
+                strokeWidth="2"
+                fill="none"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.6 }}
+                transition={{ duration: 2, delay: 1, ease: "easeInOut" }}
+              />
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#ec4899" stopOpacity="0.8" />
+                  <stop offset="50%" stopColor="#f97316" stopOpacity="0.6" />
+                  <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            {/* Photo grid with staggered positions */}
+            <div className="relative z-10">
+              {photos.map((photo, index) => {
+                const positions = [
+                  { top: '10%', left: '20%' },
+                  { top: '15%', right: '25%' },
+                  { top: '40%', left: '15%' },
+                  { top: '45%', right: '20%' },
+                  { top: '70%', left: '25%' },
+                  { top: '75%', right: '15%' }
+                ];
+                
+                return (
+                  <motion.div
+                    key={photo.id}
+                    initial={{ opacity: 0, scale: 0, rotate: -180 }}
+                    animate={visiblePhotos.includes(photo.id) ? {
+                      opacity: 1,
+                      scale: 1,
+                      rotate: 0
+                    } : {}}
+                    transition={{
+                      duration: 0.8,
+                      delay: index * 0.2,
+                      ease: "easeOut"
+                    }}
+                    className="absolute"
+                    style={positions[index]}
+                  >
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="relative"
+                    >
+                      <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-3 border-pink-400 shadow-lg shadow-pink-500/30">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      
+                      {/* Glowing ring animation */}
+                      <motion.div
+                        className="absolute inset-0 rounded-full border-2 border-pink-300"
+                        animate={{
+                          scale: [1, 1.2, 1],
+                          opacity: [0.5, 0.8, 0.5]
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          delay: index * 0.3
+                        }}
+                      />
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
             </div>
+
+            {/* Floating particles */}
+            {[...Array(8)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute w-2 h-2 bg-pink-400 rounded-full opacity-40"
+                animate={{
+                  x: [0, Math.random() * 200 - 100],
+                  y: [0, Math.random() * 200 - 100],
+                  opacity: [0, 1, 0],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  delay: i * 0.5,
+                  ease: "easeInOut"
+                }}
+                style={{
+                  left: `${20 + Math.random() * 60}%`,
+                  top: `${20 + Math.random() * 60}%`,
+                }}
+              />
+            ))}
           </motion.div>
         )}
 
