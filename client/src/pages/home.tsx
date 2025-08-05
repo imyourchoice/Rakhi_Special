@@ -35,26 +35,26 @@ export default function Home() {
     if (userName.trim()) {
       setCurrentState('loading');
       
-      // Show loading for 2 seconds, then photos
+      // Show loading for 4 seconds, then photos
       setTimeout(() => {
         setCurrentState('photos');
         startPhotoSequence();
-      }, 2000);
+      }, 4000);
     }
   };
 
   const startPhotoSequence = () => {
-    // Show photos one by one
+    // Show photos one by one with slower timing (8 seconds total)
     photos.forEach((photo, index) => {
       setTimeout(() => {
         setVisiblePhotos(prev => [...prev, photo.id]);
-      }, index * 400);
+      }, index * 800); // Slower photo appearance
     });
 
-    // After all photos are shown, wait 2 seconds then fade to greeting
+    // After all photos are shown, wait 3 seconds then fade to greeting
     setTimeout(() => {
       setCurrentState('greeting');
-    }, photos.length * 400 + 2000);
+    }, photos.length * 800 + 3000); // 8 seconds total for photos
   };
 
   const resetApp = () => {
@@ -155,7 +155,7 @@ export default function Home() {
               
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
                 className="w-20 h-20 mx-auto"
               >
                 <div className="w-20 h-20 border-4 border-pink-500 border-t-transparent rounded-full flex items-center justify-center">
@@ -218,8 +218,8 @@ export default function Home() {
                       rotate: 0
                     } : {}}
                     transition={{
-                      duration: 0.8,
-                      delay: index * 0.2,
+                      duration: 1.2,
+                      delay: index * 0.3,
                       ease: "easeOut"
                     }}
                     className="absolute"
