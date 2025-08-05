@@ -58,6 +58,7 @@ export default function Home() {
   const [visiblePhotos, setVisiblePhotos] = useState<number[]>([]);
   const [selectedQuote, setSelectedQuote] = useState('');
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [showFallingPhotos, setShowFallingPhotos] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   // Set up audio to play specific segment (2:00 to 2:35)
@@ -138,6 +139,10 @@ export default function Home() {
     // After all photos are shown, wait 3 seconds then fade to greeting
     setTimeout(() => {
       setCurrentState('greeting');
+      // Trigger falling photos animation 1 second after greeting appears
+      setTimeout(() => {
+        setShowFallingPhotos(true);
+      }, 1000);
     }, photos.length * 800 + 3000); // 8 seconds total for photos
   };
 
@@ -147,6 +152,19 @@ export default function Home() {
     setRelation('sister');
     setVisiblePhotos([]);
     setSelectedQuote('');
+    setShowFallingPhotos(false);
+  };
+
+  // Generate falling photos with random positions and timing
+  const generateFallingPhotos = () => {
+    return photos.map((photo, index) => ({
+      ...photo,
+      delay: Math.random() * 2, // Random delay up to 2 seconds
+      left: Math.random() * 80 + 10, // Random horizontal position (10% to 90%)
+      duration: 3 + Math.random() * 2, // Random fall duration (3-5 seconds)
+      rotation: Math.random() * 360, // Random rotation
+      size: 40 + Math.random() * 20, // Random size (40-60px)
+    }));
   };
 
   return (
@@ -407,9 +425,51 @@ export default function Home() {
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="min-h-screen flex items-center justify-center px-4 py-8"
+            className="min-h-screen flex items-center justify-center px-4 py-8 relative overflow-hidden"
           >
-            <div className="text-center max-w-md w-full space-y-8">
+            {/* Falling Photos Animation */}
+            {showFallingPhotos && (
+              <div className="absolute inset-0 pointer-events-none z-10">
+                {generateFallingPhotos().map((photo, index) => (
+                  <motion.div
+                    key={`falling-${photo.id}`}
+                    className="absolute"
+                    initial={{ 
+                      x: `${photo.left}vw`,
+                      y: -100,
+                      rotate: 0,
+                      opacity: 0
+                    }}
+                    animate={{ 
+                      y: '100vh',
+                      rotate: photo.rotation,
+                      opacity: [0, 1, 1, 0]
+                    }}
+                    transition={{
+                      duration: photo.duration,
+                      delay: photo.delay,
+                      ease: "easeIn",
+                      repeat: Infinity,
+                      repeatDelay: 5 + Math.random() * 3 // Random repeat delay
+                    }}
+                    style={{
+                      width: `${photo.size}px`,
+                      height: `${photo.size}px`,
+                    }}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={`Falling memory ${photo.id}`}
+                      className="w-full h-full object-cover rounded-lg shadow-lg border-2 border-pink-300/50"
+                      style={{
+                        filter: 'brightness(0.9) contrast(1.1)'
+                      }}
+                    />
+                  </motion.div>
+                ))}
+              </div>
+            )}
+            <div className="text-center max-w-md w-full space-y-8 relative z-20">
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
