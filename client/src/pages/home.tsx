@@ -2,27 +2,73 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Gift } from 'lucide-react';
+
+// Import uploaded images
+import image1 from "@assets/e2b4714440e00502024b629b5d4c6152_1754399807621.jpg";
+import image2 from "@assets/7f95ac50d1a01f1a1dc7217e2bd5d619_1754399807820.jpg";
+import image3 from "@assets/f6e48a5664d59669ee6fcaae57741642_1754399807868.jpg";
+import image4 from "@assets/d0360ce230867eb007ee187b212c4e19_1754399807913.jpg";
+import image5 from "@assets/003657b11a8207d7efc7ce05d2f9a10d_1754399807969.jpg";
+import image6 from "@assets/61333ee497f703da81fa8c66046edc7a_1754399808017.jpg";
+
+const photos = [
+  { id: 1, src: image1, alt: "Rakhi Photo 1" },
+  { id: 2, src: image2, alt: "Rakhi Photo 2" },
+  { id: 3, src: image3, alt: "Rakhi Photo 3" },
+  { id: 4, src: image4, alt: "Rakhi Photo 4" },
+  { id: 5, src: image5, alt: "Rakhi Photo 5" },
+  { id: 6, src: image6, alt: "Rakhi Photo 6" }
+];
+
+type AppState = 'input' | 'loading' | 'photos' | 'greeting';
+type RelationType = 'brother' | 'sister';
 
 export default function Home() {
   const [userName, setUserName] = useState('');
-  const [showGreeting, setShowGreeting] = useState(false);
+  const [relation, setRelation] = useState<RelationType>('sister');
+  const [currentState, setCurrentState] = useState<AppState>('input');
+  const [visiblePhotos, setVisiblePhotos] = useState<number[]>([]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (userName.trim()) {
-      setShowGreeting(true);
+      setCurrentState('loading');
+      
+      // Show loading for 2 seconds, then photos
+      setTimeout(() => {
+        setCurrentState('photos');
+        startPhotoSequence();
+      }, 2000);
     }
   };
 
+  const startPhotoSequence = () => {
+    // Show photos one by one
+    photos.forEach((photo, index) => {
+      setTimeout(() => {
+        setVisiblePhotos(prev => [...prev, photo.id]);
+      }, index * 400);
+    });
+
+    // After all photos are shown, wait 2 seconds then fade to greeting
+    setTimeout(() => {
+      setCurrentState('greeting');
+    }, photos.length * 400 + 2000);
+  };
+
   const resetApp = () => {
-    setShowGreeting(false);
+    setCurrentState('input');
     setUserName('');
+    setRelation('sister');
+    setVisiblePhotos([]);
   };
 
   return (
     <div className="bg-black text-white min-h-screen font-montserrat">
       <AnimatePresence mode="wait">
-        {!showGreeting ? (
+        {/* Input Screen */}
+        {currentState === 'input' && (
           <motion.div
             key="input"
             initial={{ opacity: 0, y: 20 }}
@@ -31,27 +77,20 @@ export default function Home() {
             transition={{ duration: 0.5 }}
             className="min-h-screen flex items-center justify-center px-4"
           >
-            <div className="text-center max-w-md w-full">
+            <div className="text-center max-w-md w-full space-y-8">
               <motion.h1 
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.8 }}
-                className="font-playfair text-4xl md:text-5xl lg:text-6xl mb-4 text-white font-light"
+                className="font-playfair text-4xl md:text-5xl text-pink-400 font-bold mb-12"
               >
                 Raksha Bandhan
               </motion.h1>
-              <motion.p 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="text-gray-300 mb-8 font-light text-lg"
-              >
-                Enter your name to create a personalized greeting
-              </motion.p>
+              
               <motion.form 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
+                transition={{ delay: 0.4, duration: 0.6 }}
                 onSubmit={handleSubmit}
                 className="space-y-6"
               >
@@ -60,62 +99,165 @@ export default function Home() {
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full px-6 py-4 bg-transparent border-2 border-white/30 rounded-lg text-white placeholder-gray-400 text-center text-xl font-light input-glow focus:outline-none focus:border-white transition-all duration-300"
+                  className="w-full px-6 py-4 bg-transparent border-2 border-pink-400 rounded-full text-white placeholder-gray-400 text-center text-lg font-light focus:outline-none focus:border-pink-300 transition-all duration-300"
                   maxLength={50}
                   autoFocus
                 />
+                
+                {/* Brother/Sister Toggle */}
+                <div className="flex items-center justify-center space-x-4 py-4">
+                  <span className={`text-lg ${relation === 'brother' ? 'text-white' : 'text-gray-500'}`}>
+                    Brother
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setRelation(relation === 'brother' ? 'sister' : 'brother')}
+                    className="relative w-14 h-7 bg-pink-500 rounded-full transition-all duration-300 focus:outline-none"
+                  >
+                    <div className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-transform duration-300 ${
+                      relation === 'sister' ? 'translate-x-8' : 'translate-x-1'
+                    }`} />
+                  </button>
+                  <span className={`text-lg ${relation === 'sister' ? 'text-white' : 'text-gray-500'}`}>
+                    Sister
+                  </span>
+                </div>
+                
                 <Button
                   type="submit"
-                  className="w-full px-8 py-4 bg-white text-black rounded-lg text-lg font-medium transition-all duration-300 hover:bg-white/90 hover:scale-105 active:scale-95"
+                  className="w-full px-8 py-4 bg-pink-500 text-white rounded-full text-lg font-medium transition-all duration-300 hover:bg-pink-600 hover:scale-105 active:scale-95"
                 >
                   Enter
                 </Button>
               </motion.form>
             </div>
           </motion.div>
-        ) : (
+        )}
+
+        {/* Loading Screen */}
+        {currentState === 'loading' && (
+          <motion.div
+            key="loading"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="min-h-screen flex items-center justify-center px-4"
+          >
+            <div className="text-center space-y-8">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-2xl md:text-3xl text-pink-400 font-light"
+              >
+                Creating your special greeting...
+              </motion.h2>
+              
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                className="w-20 h-20 mx-auto"
+              >
+                <div className="w-20 h-20 border-4 border-pink-500 border-t-transparent rounded-full flex items-center justify-center">
+                  <Gift className="w-8 h-8 text-pink-400" />
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Photo Collage */}
+        {currentState === 'photos' && (
+          <motion.div
+            key="photos"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, x: -100 }}
+            transition={{ duration: 0.8 }}
+            className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
+          >
+            <div className="grid grid-cols-2 gap-8 max-w-lg">
+              {photos.map((photo, index) => (
+                <motion.div
+                  key={photo.id}
+                  initial={{ opacity: 0, scale: 0, rotate: -180 }}
+                  animate={visiblePhotos.includes(photo.id) ? {
+                    opacity: 1,
+                    scale: 1,
+                    rotate: 0
+                  } : {}}
+                  transition={{
+                    duration: 0.6,
+                    ease: "easeOut"
+                  }}
+                  className="relative"
+                >
+                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-pink-400 p-1">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full h-full object-cover rounded-full"
+                    />
+                  </div>
+                  <div className="absolute inset-0 rounded-full border-4 border-pink-400 flex items-center justify-center bg-black/20">
+                    <span className="text-white font-semibold text-sm">Rakhi Photo</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Final Greeting */}
+        {currentState === 'greeting' && (
           <motion.div
             key="greeting"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 100 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
             className="min-h-screen flex items-center justify-center px-4 py-8"
           >
-            <div className="text-center max-w-4xl w-full space-y-8">
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
+            <div className="text-center max-w-md w-full space-y-8">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
-                className="font-playfair text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white leading-tight"
+                className="bg-gradient-to-br from-pink-600 to-purple-700 p-8 rounded-3xl shadow-2xl"
               >
-                Happy Raksha Bandhan,
-                <br />
-                <span className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl">
-                  {userName}
-                </span>
-              </motion.h1>
+                <h1 className="font-playfair text-3xl md:text-4xl text-white font-bold leading-tight">
+                  Happy<br />
+                  Raksha<br />
+                  Bandhan,<br />
+                  {userName}!
+                </h1>
+              </motion.div>
+              
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6, duration: 0.8 }}
-                className="max-w-3xl mx-auto"
+                className="space-y-2"
               >
-                <p className="text-gray-300 text-xl md:text-2xl font-light leading-relaxed italic">
-                  "A bond woven with love, laughter, and lifelong memories."
+                <p className="text-gray-300 text-lg font-light leading-relaxed italic">
+                  A {relation === 'brother' ? "brother's" : "sister's"}<br />
+                  love is a<br />
+                  shield of<br />
+                  strength and<br />
+                  a bond of<br />
+                  protection.
                 </p>
               </motion.div>
+              
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9, duration: 0.6 }}
-                className="pt-8"
               >
                 <Button
                   onClick={resetApp}
-                  variant="outline"
-                  className="px-8 py-3 border-2 border-white/30 text-white bg-transparent rounded-lg hover:bg-white hover:text-black transition-all duration-300 font-light"
+                  className="px-8 py-3 bg-pink-500 text-white rounded-full hover:bg-pink-600 transition-all duration-300 font-medium"
                 >
-                  Create Another Greeting
+                  Create Another
                 </Button>
               </motion.div>
             </div>
