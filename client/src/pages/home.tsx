@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Gift, Volume2, VolumeX } from 'lucide-react';
+import agarTumSaathHoAudio from '@assets/Agar Tum Saath Ho Tamasha 128 Kbps_1754402390104.mp3';
 
 // Import uploaded images
 import image1 from "@assets/e2b4714440e00502024b629b5d4c6152_1754399807621.jpg";
@@ -59,12 +60,37 @@ export default function Home() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
+  // Set up audio to play specific segment (2:00 to 2:35)
+  useEffect(() => {
+    if (audioRef.current) {
+      const audio = audioRef.current;
+      
+      // Set start time to 2:00 (120 seconds)
+      audio.currentTime = 120;
+      
+      // Add event listener to loop back to 2:00 when reaching 2:35
+      const handleTimeUpdate = () => {
+        if (audio.currentTime >= 155) { // 2:35 = 155 seconds
+          audio.currentTime = 120; // Jump back to 2:00
+        }
+      };
+      
+      audio.addEventListener('timeupdate', handleTimeUpdate);
+      
+      return () => {
+        audio.removeEventListener('timeupdate', handleTimeUpdate);
+      };
+    }
+  }, []);
+
   const toggleMusic = () => {
     if (audioRef.current) {
       if (isMusicPlaying) {
         audioRef.current.pause();
         setIsMusicPlaying(false);
       } else {
+        // Ensure we start at 2:00
+        audioRef.current.currentTime = 120;
         audioRef.current.play().catch((error) => {
           console.log('Audio play failed:', error);
         });
@@ -83,6 +109,8 @@ export default function Home() {
       
       // Start music when animation begins
       if (audioRef.current && !isMusicPlaying) {
+        // Ensure we start at 2:00
+        audioRef.current.currentTime = 120;
         audioRef.current.play().catch((error) => {
           console.log('Audio play failed:', error);
         });
@@ -126,14 +154,11 @@ export default function Home() {
       {/* Audio Element */}
       <audio
         ref={audioRef}
-        loop
         preload="auto"
         onPlay={() => setIsMusicPlaying(true)}
         onPause={() => setIsMusicPlaying(false)}
       >
-        {/* You can replace this with your "Agar Tum Saath Ho" audio file */}
-        <source src="https://www.soundjay.com/misc/sounds/magic-chime-02.wav" type="audio/wav" />
-        <source src="/path/to/agar-tum-saath-ho.mp3" type="audio/mpeg" />
+        <source src={agarTumSaathHoAudio} type="audio/mpeg" />
         Your browser does not support the audio element.
       </audio>
 
