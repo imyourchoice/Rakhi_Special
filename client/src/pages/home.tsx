@@ -5,28 +5,55 @@ import { Input } from '@/components/ui/input';
 
 type AppState = 'input' | 'photos' | 'greeting';
 
-// This will be dynamically populated with uploaded images
-// For now, using placeholder structure that will be replaced with actual uploaded images
-const getUploadedPhotos = () => {
-  // This function will check for uploaded images in the assets folder
-  // and return them in the proper format
-  try {
-    // We'll populate this dynamically based on uploaded files
-    return [];
-  } catch (error) {
-    console.log('No uploaded images found yet');
-    return [];
-  }
-};
+// Import uploaded images
+import image1 from "@assets/e2b4714440e00502024b629b5d4c6152_1754399807621.jpg";
+import image2 from "@assets/7f95ac50d1a01f1a1dc7217e2bd5d619_1754399807820.jpg";
+import image3 from "@assets/f6e48a5664d59669ee6fcaae57741642_1754399807868.jpg";
+import image4 from "@assets/d0360ce230867eb007ee187b212c4e19_1754399807913.jpg";
+import image5 from "@assets/003657b11a8207d7efc7ce05d2f9a10d_1754399807969.jpg";
+import image6 from "@assets/61333ee497f703da81fa8c66046edc7a_1754399808017.jpg";
+import image7 from "@assets/68888e511ceaea36b6347b34eb475931_1754399808070.jpg";
+import image9 from "@assets/dc8cd79767ccd6e200dbdec5dae58004_1754399808116.jpg";
+import image10 from "@assets/518e6669fffc1d4894de1ffaaa8301e9_1754399808159.jpg";
+import image11 from "@assets/60a10b18eee3392f64a81e1b51559b8f_1754399808204.jpg";
 
-// Fallback photos structure for when no images are uploaded yet
-const defaultPhotoStructure = [
-  { id: 1, alt: "Raksha Bandhan celebration 1", className: "w-80 h-64" },
-  { id: 2, alt: "Raksha Bandhan celebration 2", className: "w-72 h-80" },
-  { id: 3, alt: "Raksha Bandhan celebration 3", className: "w-76 h-72" },
-  { id: 4, alt: "Raksha Bandhan celebration 4", className: "w-84 h-68" },
-  { id: 5, alt: "Raksha Bandhan celebration 5", className: "w-78 h-76" },
-  { id: 6, alt: "Raksha Bandhan celebration 6", className: "w-80 h-72" }
+const photos = [
+  {
+    id: 1,
+    src: image1,
+    alt: "Brother and sister sharing a warm moment",
+    className: "w-80 h-64"
+  },
+  {
+    id: 2,
+    src: image2,
+    alt: "Siblings celebrating together in traditional wear",
+    className: "w-72 h-80"
+  },
+  {
+    id: 3,
+    src: image3,
+    alt: "Evening celebration moment",
+    className: "w-76 h-72"
+  },
+  {
+    id: 4,
+    src: image4,
+    alt: "Playful sibling moment",
+    className: "w-84 h-68"
+  },
+  {
+    id: 5,
+    src: image5,
+    alt: "Traditional celebration with beautiful outfits",
+    className: "w-78 h-76"
+  },
+  {
+    id: 6,
+    src: image6,
+    alt: "Fun sibling bond captured",
+    className: "w-80 h-72"
+  }
 ];
 
 const threadCoordinates = [
@@ -210,7 +237,7 @@ export default function Home() {
                     <motion.img
                       src={photo.src}
                       alt={photo.alt}
-                      className="w-full h-full object-cover grayscale transition-transform duration-300"
+                      className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                       whileHover={{ scale: 1.1 }}
                     />
                   </motion.div>
