@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Gift } from 'lucide-react';
+import { Gift, Volume2, VolumeX } from 'lucide-react';
 
 // Import uploaded images
 import image1 from "@assets/e2b4714440e00502024b629b5d4c6152_1754399807621.jpg";
@@ -56,6 +56,22 @@ export default function Home() {
   const [currentState, setCurrentState] = useState<AppState>('input');
   const [visiblePhotos, setVisiblePhotos] = useState<number[]>([]);
   const [selectedQuote, setSelectedQuote] = useState('');
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const toggleMusic = () => {
+    if (audioRef.current) {
+      if (isMusicPlaying) {
+        audioRef.current.pause();
+        setIsMusicPlaying(false);
+      } else {
+        audioRef.current.play().catch((error) => {
+          console.log('Audio play failed:', error);
+        });
+        setIsMusicPlaying(true);
+      }
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,6 +80,14 @@ export default function Home() {
       const quotes = relation === 'brother' ? brotherQuotes : sisterQuotes;
       const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
       setSelectedQuote(randomQuote);
+      
+      // Start music when animation begins
+      if (audioRef.current && !isMusicPlaying) {
+        audioRef.current.play().catch((error) => {
+          console.log('Audio play failed:', error);
+        });
+        setIsMusicPlaying(true);
+      }
       
       setCurrentState('loading');
       
@@ -98,7 +122,35 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-black text-white min-h-screen font-montserrat">
+    <div className="bg-black text-white min-h-screen font-montserrat relative">
+      {/* Audio Element */}
+      <audio
+        ref={audioRef}
+        loop
+        preload="auto"
+        onPlay={() => setIsMusicPlaying(true)}
+        onPause={() => setIsMusicPlaying(false)}
+      >
+        {/* You can replace this with your "Agar Tum Saath Ho" audio file */}
+        <source src="https://www.soundjay.com/misc/sounds/magic-chime-02.wav" type="audio/wav" />
+        <source src="/path/to/agar-tum-saath-ho.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+
+      {/* Music Control Button */}
+      <motion.button
+        onClick={toggleMusic}
+        className="fixed top-4 right-4 z-50 p-3 bg-pink-500/20 backdrop-blur-sm border border-pink-400/30 rounded-full hover:bg-pink-500/30 transition-all duration-300"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+      >
+        {isMusicPlaying ? (
+          <Volume2 className="w-5 h-5 text-pink-400" />
+        ) : (
+          <VolumeX className="w-5 h-5 text-pink-400" />
+        )}
+      </motion.button>
+
       <AnimatePresence mode="wait">
         {/* Input Screen */}
         {currentState === 'input' && (
