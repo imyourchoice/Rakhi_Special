@@ -21,6 +21,32 @@ const photos = [
   { id: 6, src: image6, alt: "Rakhi Photo 6" }
 ];
 
+const brotherQuotes = [
+  "Bhai ka pyaar hai ek shield, jo hamesha protect karta hai! 💪",
+  "Brother ho toh aisa, jo har mushkil mein saath khada ho! 🤝",
+  "Bhai bhai hota hai, dost nahi... bond hai ye lifelong! ❤️",
+  "My bhai is my superhero, without cape but with endless love! 🦸‍♂️",
+  "Brother ka support hai toh life mein koi tension nahi! 😎",
+  "Bhai se fight bhi ho, but love kabhi kam nahi hota! 💕",
+  "Rakhi ka thread weak hai, but bhai-behan ka bond unbreakable! 🧵",
+  "Brother means having a built-in best friend for life! 👬",
+  "Bhai ho toh aise, jo sister ki har wish puri kare! ✨",
+  "My brother, my protector, my forever cheerleader! 📣"
+];
+
+const sisterQuotes = [
+  "Sister ka love hai unconditional, jo kabhi khatam nahi hota! 💝",
+  "Behan ho toh aisi, jo life mein colors bharti rahe! 🌈",
+  "Sister means endless gossip sessions and shared secrets! 🤫",
+  "Behan behen hoti hai, dost se bhi zyada special! 👑",
+  "My sister is my partner in crime and my biggest supporter! 🤗",
+  "Sister ka bond hai magical, jo time ke saath strong hota hai! ✨",
+  "Behan se ladayi bhi ho, but love always wins at the end! 💕",
+  "Sister ki care hai ek blessing, jo life beautiful banati hai! 🌸",
+  "My sister, my confidant, my forever companion! 👭",
+  "Behan ka protection hai invisible, but always felt in heart! 💖"
+];
+
 type AppState = 'input' | 'loading' | 'photos' | 'greeting';
 type RelationType = 'brother' | 'sister';
 
@@ -29,10 +55,16 @@ export default function Home() {
   const [relation, setRelation] = useState<RelationType>('sister');
   const [currentState, setCurrentState] = useState<AppState>('input');
   const [visiblePhotos, setVisiblePhotos] = useState<number[]>([]);
+  const [selectedQuote, setSelectedQuote] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (userName.trim()) {
+      // Select random quote based on relation
+      const quotes = relation === 'brother' ? brotherQuotes : sisterQuotes;
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      setSelectedQuote(randomQuote);
+      
       setCurrentState('loading');
       
       // Show loading for 4 seconds, then photos
@@ -62,6 +94,7 @@ export default function Home() {
     setUserName('');
     setRelation('sister');
     setVisiblePhotos([]);
+    setSelectedQuote('');
   };
 
   return (
@@ -174,8 +207,17 @@ export default function Home() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, x: -100 }}
             transition={{ duration: 0.8 }}
-            className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
+            className="min-h-screen flex flex-col items-center justify-center px-4 relative overflow-hidden"
           >
+            {/* Magic happen text */}
+            <motion.h2 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-2xl md:text-3xl text-pink-400 font-light mb-8 text-center"
+            >
+              Making the magic happen...
+            </motion.h2>
             {/* Animated connecting lines */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 400 600">
               <motion.path
@@ -311,13 +353,8 @@ export default function Home() {
                 transition={{ delay: 0.6, duration: 0.8 }}
                 className="space-y-2"
               >
-                <p className="text-gray-300 text-lg font-light leading-relaxed italic">
-                  A {relation === 'brother' ? "brother's" : "sister's"}<br />
-                  love is a<br />
-                  shield of<br />
-                  strength and<br />
-                  a bond of<br />
-                  protection.
+                <p className="text-gray-300 text-lg font-light leading-relaxed text-center px-4">
+                  {selectedQuote}
                 </p>
               </motion.div>
               
