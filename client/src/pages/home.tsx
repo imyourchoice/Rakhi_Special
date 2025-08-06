@@ -226,7 +226,7 @@ export default function Home() {
                   type="text"
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
-                  placeholder="Enter your name"
+                  placeholder="Enter Your Brother/Sister Name"
                   className="w-full px-6 py-4 bg-transparent border-2 border-pink-400 rounded-full text-white placeholder-gray-400 text-center text-lg font-light focus:outline-none focus:border-pink-300 transition-all duration-300"
                   maxLength={50}
                   autoFocus
