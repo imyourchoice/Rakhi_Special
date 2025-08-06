@@ -103,8 +103,8 @@ export default function Home() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (userName.trim()) {
-      // Select random quote based on relation
-      const quotes = relation === 'brother' ? brotherQuotes : sisterQuotes;
+      // Select random quote based on relation (opposite logic for greeting context)
+      const quotes = relation === 'brother' ? sisterQuotes : brotherQuotes;
       const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
       setSelectedQuote(randomQuote);
       
