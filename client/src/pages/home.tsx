@@ -223,99 +223,103 @@ export default function Home() {
                 Creating your special bond...
               </motion.h2>
               
-              {/* Names forming heart animation */}
+              {/* Names transforming to thread heart animation */}
               <div className="relative w-96 h-80 mx-auto">
                 {/* Names appearing side by side first */}
                 <div className="absolute top-16 left-1/2 transform -translate-x-1/2 flex space-x-8">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                    className="text-2xl font-bold text-pink-300"
+                    animate={{ opacity: [1, 1, 0], scaleX: [1, 1, 0.1], scaleY: [1, 1, 8] }}
+                    transition={{ 
+                      duration: 3, 
+                      times: [0, 0.6, 1],
+                      ease: "easeInOut"
+                    }}
+                    className="text-2xl font-bold text-pink-300 origin-center"
                   >
                     {myName}
                   </motion.div>
                   
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-                    className="text-2xl font-bold text-pink-300"
+                    animate={{ opacity: [0, 1, 1, 0], scaleX: [1, 1, 1, 0.1], scaleY: [1, 1, 1, 8] }}
+                    transition={{ 
+                      duration: 3, 
+                      delay: 0.3,
+                      times: [0, 0.1, 0.6, 1],
+                      ease: "easeInOut"
+                    }}
+                    className="text-2xl font-bold text-pink-300 origin-center"
                   >
                     {siblingName}
                   </motion.div>
                 </div>
                 
-                {/* Heart formation using the names */}
+                {/* Thread heart formation */}
                 <motion.div
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 2, duration: 2, ease: "easeOut" }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 2.5, duration: 0.5 }}
                   className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                 >
-                  {/* Heart shape made with name letters */}
-                  <div className="relative w-40 h-32">
-                    {/* Create heart outline with letters from both names */}
-                    {(myName + siblingName).split('').slice(0, 12).map((letter, index) => {
-                      const heartPositions = [
-                        // Left curve of heart
-                        { x: 20, y: 10 }, { x: 10, y: 20 }, { x: 5, y: 35 },
-                        // Bottom point
-                        { x: 20, y: 50 }, { x: 35, y: 60 }, { x: 50, y: 50 },
-                        // Right curve of heart
-                        { x: 65, y: 35 }, { x: 70, y: 20 }, { x: 60, y: 10 },
-                        // Top curves
-                        { x: 45, y: 5 }, { x: 35, y: 8 }, { x: 25, y: 5 }
-                      ];
-                      
-                      const position = heartPositions[index] || { x: 35, y: 30 };
-                      
-                      return (
-                        <motion.span
-                          key={index}
-                          initial={{ opacity: 0, scale: 0, rotate: 180 }}
-                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                          transition={{ 
-                            delay: 2.5 + (index * 0.1), 
-                            duration: 0.5,
-                            type: "spring",
-                            stiffness: 200
-                          }}
-                          className="absolute text-lg font-bold text-pink-400"
-                          style={{
-                            left: `${position.x}%`,
-                            top: `${position.y}%`,
-                            transform: 'translate(-50%, -50%)'
-                          }}
-                        >
-                          {letter.toUpperCase()}
-                        </motion.span>
-                      );
-                    })}
+                  <svg width="200" height="180" viewBox="0 0 200 180" className="overflow-visible">
+                    {/* Heart shape made with thread-like path */}
+                    <motion.path
+                      d="M100 150 C80 130, 20 90, 20 60 C20 30, 50 10, 80 30 C90 20, 110 20, 120 30 C150 10, 180 30, 180 60 C180 90, 120 130, 100 150 Z"
+                      stroke="url(#threadGradient)"
+                      strokeWidth="3"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeDasharray="8,4"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{ duration: 2, delay: 3, ease: "easeInOut" }}
+                    />
                     
-                    {/* Glowing heart background */}
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 0.3 }}
-                      transition={{ delay: 3.5, duration: 1 }}
-                      className="absolute inset-0 flex items-center justify-center"
-                    >
-                      <svg width="120" height="120" viewBox="0 0 24 24" className="text-pink-500">
-                        <path
-                          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                          fill="currentColor"
-                          opacity="0.2"
-                        />
-                      </svg>
-                    </motion.div>
-                  </div>
+                    {/* Additional thread details for texture */}
+                    <motion.path
+                      d="M100 150 C85 135, 25 95, 25 65 C25 35, 55 15, 85 35 C95 25, 105 25, 115 35 C145 15, 175 35, 175 65 C175 95, 115 135, 100 150"
+                      stroke="url(#threadGradient2)"
+                      strokeWidth="2"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeDasharray="6,3"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 0.7 }}
+                      transition={{ duration: 1.8, delay: 3.5, ease: "easeInOut" }}
+                    />
+                    
+                    {/* Thread weaving effect */}
+                    <motion.path
+                      d="M70 50 Q100 70, 130 50 M70 80 Q100 100, 130 80 M85 110 Q100 125, 115 110"
+                      stroke="#ec4899"
+                      strokeWidth="2"
+                      fill="none"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 0.6 }}
+                      transition={{ duration: 1.5, delay: 4.5, ease: "easeInOut" }}
+                    />
+                    
+                    <defs>
+                      <linearGradient id="threadGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#ec4899" />
+                        <stop offset="50%" stopColor="#f97316" />
+                        <stop offset="100%" stopColor="#8b5cf6" />
+                      </linearGradient>
+                      <linearGradient id="threadGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#f472b6" />
+                        <stop offset="100%" stopColor="#a855f7" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
                 </motion.div>
                 
                 {/* Final combined names below heart */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 4.5, duration: 1 }}
+                  transition={{ delay: 5.5, duration: 1 }}
                   className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-xl font-medium text-white"
                 >
                   {myName} ♥ {siblingName}
