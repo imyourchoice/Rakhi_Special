@@ -234,20 +234,18 @@ export default function Home() {
                     </linearGradient>
                   </defs>
                   
-                  {/* Names staying visible and morphing to lines */}
+                  {/* Names appearing first */}
                   <motion.text
                     x="80"
                     y="80"
                     className="text-2xl font-bold fill-pink-300"
                     initial={{ opacity: 0 }}
                     animate={{ 
-                      opacity: 1,
-                      scaleX: [1, 1, 4, 8],
-                      scaleY: [1, 1, 0.2, 0.1]
+                      opacity: [0, 1, 1, 0],
                     }}
                     transition={{ 
-                      duration: 2,
-                      times: [0, 0.5, 0.8, 1],
+                      duration: 3,
+                      times: [0, 0.3, 0.6, 1],
                       ease: "easeInOut"
                     }}
                   >
@@ -260,42 +258,46 @@ export default function Home() {
                     className="text-2xl font-bold fill-pink-300"
                     initial={{ opacity: 0 }}
                     animate={{ 
-                      opacity: 1,
-                      scaleX: [1, 1, 4, 8],
-                      scaleY: [1, 1, 0.2, 0.1]
+                      opacity: [0, 1, 1, 0],
                     }}
                     transition={{ 
-                      duration: 2,
-                      delay: 0.3,
-                      times: [0, 0.5, 0.8, 1],
+                      duration: 3,
+                      delay: 0.5,
+                      times: [0, 0.3, 0.6, 1],
                       ease: "easeInOut"
                     }}
                   >
                     {siblingName}
                   </motion.text>
                   
-                  {/* Single morphing path that forms the heart */}
+                  {/* Single path that morphs from line to heart */}
                   <motion.path
-                    d="M80 80 L320 80"
                     stroke="url(#heartThreadGradient)"
                     strokeWidth="4"
                     fill="none"
                     strokeLinecap="round"
                     strokeDasharray="8,4"
-                    initial={{ pathLength: 0, opacity: 0 }}
+                    initial={{ 
+                      d: "M80 80 L320 80",
+                      pathLength: 0, 
+                      opacity: 0 
+                    }}
                     animate={{ 
                       pathLength: 1, 
                       opacity: 1,
                       d: [
                         "M80 80 L320 80",
-                        "M80 80 Q200 100, 320 80",
+                        "M100 80 L300 80", 
+                        "M120 80 Q200 90, 280 80",
+                        "M140 85 Q200 110, 260 85",
+                        "M160 100 Q200 130, 240 100 Q270 130, 240 160 Q200 190, 160 160 Q130 130, 160 100",
                         "M200 160 C180 140, 120 100, 120 70 C120 40, 150 20, 180 40 C190 30, 210 30, 220 40 C250 20, 280 40, 280 70 C280 100, 220 140, 200 160 Z"
                       ]
                     }}
                     transition={{ 
-                      duration: 4,
+                      duration: 8,
                       delay: 2,
-                      times: [0, 0.3, 1],
+                      times: [0, 0.1, 0.3, 0.5, 0.7, 1],
                       ease: "easeInOut"
                     }}
                   />
@@ -307,7 +309,7 @@ export default function Home() {
                     fillOpacity="0.2"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1, delay: 5, ease: "easeOut" }}
+                    transition={{ duration: 1.5, delay: 9, ease: "easeOut" }}
                   />
                   
                   {/* Inner heart details */}
@@ -320,7 +322,7 @@ export default function Home() {
                     strokeDasharray="4,2"
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 0.8 }}
-                    transition={{ duration: 1, delay: 5.5, ease: "easeInOut" }}
+                    transition={{ duration: 2, delay: 10, ease: "easeInOut" }}
                   />
                 </svg>
                 
