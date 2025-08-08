@@ -223,103 +223,115 @@ export default function Home() {
                 Creating your special bond...
               </motion.h2>
               
-              {/* Names transforming to thread heart animation */}
+              {/* Names to thread to heart animation */}
               <div className="relative w-96 h-80 mx-auto">
-                {/* Names appearing side by side first */}
-                <div className="absolute top-16 left-1/2 transform -translate-x-1/2 flex space-x-8">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: [1, 1, 0], scaleX: [1, 1, 0.1], scaleY: [1, 1, 8] }}
-                    transition={{ 
-                      duration: 3, 
-                      times: [0, 0.6, 1],
-                      ease: "easeInOut"
-                    }}
-                    className="text-2xl font-bold text-pink-300 origin-center"
+                <svg width="400" height="320" viewBox="0 0 400 320" className="absolute inset-0">
+                  {/* Left name transforming to thread */}
+                  <motion.text
+                    x="80"
+                    y="80"
+                    className="text-2xl font-bold fill-pink-300"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.5 }}
                   >
                     {myName}
-                  </motion.div>
+                  </motion.text>
                   
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: [0, 1, 1, 0], scaleX: [1, 1, 1, 0.1], scaleY: [1, 1, 1, 8] }}
-                    transition={{ 
-                      duration: 3, 
-                      delay: 0.3,
-                      times: [0, 0.1, 0.6, 1],
-                      ease: "easeInOut"
-                    }}
-                    className="text-2xl font-bold text-pink-300 origin-center"
+                  {/* Right name transforming to thread */}
+                  <motion.text
+                    x="240"
+                    y="80"
+                    className="text-2xl font-bold fill-pink-300"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
                   >
                     {siblingName}
-                  </motion.div>
-                </div>
-                
-                {/* Thread heart formation */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 2.5, duration: 0.5 }}
-                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-                >
-                  <svg width="200" height="180" viewBox="0 0 200 180" className="overflow-visible">
-                    {/* Heart shape made with thread-like path */}
-                    <motion.path
-                      d="M100 150 C80 130, 20 90, 20 60 C20 30, 50 10, 80 30 C90 20, 110 20, 120 30 C150 10, 180 30, 180 60 C180 90, 120 130, 100 150 Z"
-                      stroke="url(#threadGradient)"
-                      strokeWidth="3"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeDasharray="8,4"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 2, delay: 3, ease: "easeInOut" }}
-                    />
-                    
-                    {/* Additional thread details for texture */}
-                    <motion.path
-                      d="M100 150 C85 135, 25 95, 25 65 C25 35, 55 15, 85 35 C95 25, 105 25, 115 35 C145 15, 175 35, 175 65 C175 95, 115 135, 100 150"
-                      stroke="url(#threadGradient2)"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeDasharray="6,3"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 0.7 }}
-                      transition={{ duration: 1.8, delay: 3.5, ease: "easeInOut" }}
-                    />
-                    
-                    {/* Thread weaving effect */}
-                    <motion.path
-                      d="M70 50 Q100 70, 130 50 M70 80 Q100 100, 130 80 M85 110 Q100 125, 115 110"
-                      stroke="#ec4899"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 0.6 }}
-                      transition={{ duration: 1.5, delay: 4.5, ease: "easeInOut" }}
-                    />
-                    
-                    <defs>
-                      <linearGradient id="threadGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#ec4899" />
-                        <stop offset="50%" stopColor="#f97316" />
-                        <stop offset="100%" stopColor="#8b5cf6" />
-                      </linearGradient>
-                      <linearGradient id="threadGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#f472b6" />
-                        <stop offset="100%" stopColor="#a855f7" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </motion.div>
+                  </motion.text>
+                  
+                  {/* Left name to straight line */}
+                  <motion.line
+                    x1="80"
+                    y1="90"
+                    x2="120"
+                    y2="90"
+                    stroke="#ec4899"
+                    strokeWidth="2"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 1, delay: 1, ease: "easeInOut" }}
+                  />
+                  
+                  {/* Right name to straight line */}
+                  <motion.line
+                    x1="240"
+                    y1="90"
+                    x2="280"
+                    y2="90"
+                    stroke="#ec4899"
+                    strokeWidth="2"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 1, delay: 1.2, ease: "easeInOut" }}
+                  />
+                  
+                  {/* Lines becoming threads and forming heart */}
+                  <motion.path
+                    d="M120 90 Q200 120, 280 90 Q320 140, 280 180 Q240 220, 200 240 Q160 220, 120 180 Q80 140, 120 90"
+                    stroke="url(#heartThreadGradient)"
+                    strokeWidth="3"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeDasharray="8,4"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 2, delay: 2.5, ease: "easeInOut" }}
+                  />
+                  
+                  {/* Thread texture details */}
+                  <motion.path
+                    d="M125 95 Q200 125, 275 95 Q315 145, 275 185 Q235 225, 200 245 Q165 225, 125 185 Q85 145, 125 95"
+                    stroke="url(#heartThreadGradient2)"
+                    strokeWidth="2"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeDasharray="6,3"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.7 }}
+                    transition={{ duration: 1.5, delay: 3.5, ease: "easeInOut" }}
+                  />
+                  
+                  {/* Inner thread weaving */}
+                  <motion.path
+                    d="M160 140 Q200 160, 240 140 M160 170 Q200 190, 240 170 M180 200 Q200 210, 220 200"
+                    stroke="#f472b6"
+                    strokeWidth="2"
+                    fill="none"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.8 }}
+                    transition={{ duration: 1, delay: 4.5, ease: "easeInOut" }}
+                  />
+                  
+                  <defs>
+                    <linearGradient id="heartThreadGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#ec4899" />
+                      <stop offset="50%" stopColor="#f97316" />
+                      <stop offset="100%" stopColor="#8b5cf6" />
+                    </linearGradient>
+                    <linearGradient id="heartThreadGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#f472b6" />
+                      <stop offset="100%" stopColor="#a855f7" />
+                    </linearGradient>
+                  </defs>
+                </svg>
                 
                 {/* Final combined names below heart */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 5.5, duration: 1 }}
+                  transition={{ delay: 5.5, duration: 0.5 }}
                   className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-xl font-medium text-white"
                 >
                   {myName} ♥ {siblingName}
