@@ -1,9 +1,8 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Gift, Volume2, VolumeX } from 'lucide-react';
-import agarTumSaathHoAudio from '@assets/Agar Tum Saath Ho Tamasha 128 Kbps_1754402390104.mp3';
+import { Gift } from 'lucide-react';
 
 // Import uploaded images
 import image1 from "@assets/e2b4714440e00502024b629b5d4c6152_1754399807621.jpg";
@@ -57,48 +56,9 @@ export default function Home() {
   const [currentState, setCurrentState] = useState<AppState>('input');
   const [visiblePhotos, setVisiblePhotos] = useState<number[]>([]);
   const [selectedQuote, setSelectedQuote] = useState('');
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [showFallingPhotos, setShowFallingPhotos] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
 
-  // Set up audio to play specific segment (2:00 to 2:35)
-  useEffect(() => {
-    if (audioRef.current) {
-      const audio = audioRef.current;
-      
-      // Set start time to 2:00 (120 seconds)
-      audio.currentTime = 120;
-      
-      // Add event listener to loop back to 2:00 when reaching 2:35
-      const handleTimeUpdate = () => {
-        if (audio.currentTime >= 155) { // 2:35 = 155 seconds
-          audio.currentTime = 120; // Jump back to 2:00
-        }
-      };
-      
-      audio.addEventListener('timeupdate', handleTimeUpdate);
-      
-      return () => {
-        audio.removeEventListener('timeupdate', handleTimeUpdate);
-      };
-    }
-  }, []);
 
-  const toggleMusic = () => {
-    if (audioRef.current) {
-      if (isMusicPlaying) {
-        audioRef.current.pause();
-        setIsMusicPlaying(false);
-      } else {
-        // Ensure we start at 2:00
-        audioRef.current.currentTime = 120;
-        audioRef.current.play().catch((error) => {
-          console.log('Audio play failed:', error);
-        });
-        setIsMusicPlaying(true);
-      }
-    }
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,15 +68,7 @@ export default function Home() {
       const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
       setSelectedQuote(randomQuote);
       
-      // Start music when animation begins
-      if (audioRef.current && !isMusicPlaying) {
-        // Ensure we start at 2:00
-        audioRef.current.currentTime = 120;
-        audioRef.current.play().catch((error) => {
-          console.log('Audio play failed:', error);
-        });
-        setIsMusicPlaying(true);
-      }
+
       
       setCurrentState('loading');
       
@@ -169,30 +121,6 @@ export default function Home() {
 
   return (
     <div className="bg-black text-white min-h-screen font-montserrat relative">
-      {/* Audio Element */}
-      <audio
-        ref={audioRef}
-        preload="auto"
-        onPlay={() => setIsMusicPlaying(true)}
-        onPause={() => setIsMusicPlaying(false)}
-      >
-        <source src={agarTumSaathHoAudio} type="audio/mpeg" />
-        Your browser does not support the audio element.
-      </audio>
-
-      {/* Music Control Button */}
-      <motion.button
-        onClick={toggleMusic}
-        className="fixed top-4 right-4 z-50 p-3 bg-pink-500/20 backdrop-blur-sm border border-pink-400/30 rounded-full hover:bg-pink-500/30 transition-all duration-300"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-      >
-        {isMusicPlaying ? (
-          <Volume2 className="w-5 h-5 text-pink-400" />
-        ) : (
-          <VolumeX className="w-5 h-5 text-pink-400" />
-        )}
-      </motion.button>
 
       <AnimatePresence mode="wait">
         {/* Input Screen */}
