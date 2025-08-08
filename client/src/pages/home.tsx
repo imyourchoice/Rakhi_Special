@@ -234,110 +234,80 @@ export default function Home() {
                     </linearGradient>
                   </defs>
                   
-                  {/* Left name morphing through stages */}
+                  {/* Names staying visible and morphing to lines */}
                   <motion.text
                     x="80"
                     y="80"
                     className="text-2xl font-bold fill-pink-300"
                     initial={{ opacity: 0 }}
                     animate={{ 
-                      opacity: [0, 1, 1, 0],
-                      scaleX: [1, 1, 0.1, 0],
-                      scaleY: [1, 1, 8, 0]
+                      opacity: 1,
+                      scaleX: [1, 1, 4, 8],
+                      scaleY: [1, 1, 0.2, 0.1]
                     }}
                     transition={{ 
                       duration: 2,
-                      times: [0, 0.3, 0.7, 1],
+                      times: [0, 0.5, 0.8, 1],
                       ease: "easeInOut"
                     }}
                   >
                     {myName}
                   </motion.text>
                   
-                  {/* Right name morphing through stages */}
                   <motion.text
                     x="240"
                     y="80"
                     className="text-2xl font-bold fill-pink-300"
                     initial={{ opacity: 0 }}
                     animate={{ 
-                      opacity: [0, 1, 1, 0],
-                      scaleX: [1, 1, 0.1, 0],
-                      scaleY: [1, 1, 8, 0]
+                      opacity: 1,
+                      scaleX: [1, 1, 4, 8],
+                      scaleY: [1, 1, 0.2, 0.1]
                     }}
                     transition={{ 
                       duration: 2,
-                      delay: 0.2,
-                      times: [0, 0.3, 0.7, 1],
+                      delay: 0.3,
+                      times: [0, 0.5, 0.8, 1],
                       ease: "easeInOut"
                     }}
                   >
                     {siblingName}
                   </motion.text>
                   
-                  {/* Lines appearing from morphed names */}
-                  <motion.line
-                    x1="100"
-                    y1="80"
-                    x2="140"
-                    y2="80"
-                    stroke="#ec4899"
-                    strokeWidth="3"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 0.8, delay: 1.5, ease: "easeOut" }}
-                  />
-                  
-                  <motion.line
-                    x1="260"
-                    y1="80"
-                    x2="300"
-                    y2="80"
-                    stroke="#ec4899"
-                    strokeWidth="3"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 0.8, delay: 1.7, ease: "easeOut" }}
-                  />
-                  
-                  {/* Lines becoming thread texture */}
-                  <motion.line
-                    x1="100"
-                    y1="80"
-                    x2="140"
-                    y2="80"
-                    stroke="url(#heartThreadGradient)"
-                    strokeWidth="3"
-                    strokeDasharray="6,3"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 2.5 }}
-                  />
-                  
-                  <motion.line
-                    x1="260"
-                    y1="80"
-                    x2="300"
-                    y2="80"
-                    stroke="url(#heartThreadGradient)"
-                    strokeWidth="3"
-                    strokeDasharray="6,3"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 2.7 }}
-                  />
-                  
-                  {/* Heart formation from threads */}
+                  {/* Single morphing path that forms the heart */}
                   <motion.path
-                    d="M200 160 C180 140, 120 100, 120 70 C120 40, 150 20, 180 40 C190 30, 210 30, 220 40 C250 20, 280 40, 280 70 C280 100, 220 140, 200 160 Z"
+                    d="M80 80 L320 80"
                     stroke="url(#heartThreadGradient)"
                     strokeWidth="4"
                     fill="none"
                     strokeLinecap="round"
                     strokeDasharray="8,4"
                     initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 2, delay: 3.5, ease: "easeInOut" }}
+                    animate={{ 
+                      pathLength: 1, 
+                      opacity: 1,
+                      d: [
+                        "M80 80 L320 80",
+                        "M80 80 Q200 100, 320 80",
+                        "M200 160 C180 140, 120 100, 120 70 C120 40, 150 20, 180 40 C190 30, 210 30, 220 40 C250 20, 280 40, 280 70 C280 100, 220 140, 200 160 Z"
+                      ]
+                    }}
+                    transition={{ 
+                      duration: 4,
+                      delay: 2,
+                      times: [0, 0.3, 1],
+                      ease: "easeInOut"
+                    }}
+                  />
+                  
+                  {/* Heart fill animation */}
+                  <motion.path
+                    d="M200 160 C180 140, 120 100, 120 70 C120 40, 150 20, 180 40 C190 30, 210 30, 220 40 C250 20, 280 40, 280 70 C280 100, 220 140, 200 160 Z"
+                    fill="url(#heartThreadGradient)"
+                    fillOpacity="0.2"
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 1, delay: 5, ease: "easeOut" }}
                   />
                   
                   {/* Inner heart details */}
@@ -350,18 +320,6 @@ export default function Home() {
                     strokeDasharray="4,2"
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 0.8 }}
-                    transition={{ duration: 1.5, delay: 4.5, ease: "easeInOut" }}
-                  />
-                  
-                  {/* Thread weaving inside heart */}
-                  <motion.path
-                    d="M170 90 Q200 110, 230 90 M170 110 Q200 130, 230 110 M185 130 Q200 140, 215 130"
-                    stroke="#ec4899"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.9 }}
                     transition={{ duration: 1, delay: 5.5, ease: "easeInOut" }}
                   />
                 </svg>
