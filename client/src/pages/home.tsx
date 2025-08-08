@@ -223,54 +223,102 @@ export default function Home() {
                 Creating your special bond...
               </motion.h2>
               
-              {/* Names merging into heart animation */}
-              <div className="relative w-80 h-60 mx-auto">
-                {/* First name coming from left */}
-                <motion.div
-                  initial={{ x: -200, opacity: 0 }}
-                  animate={{ x: -50, opacity: 1 }}
-                  transition={{ duration: 2, ease: "easeOut" }}
-                  className="absolute top-20 left-0 text-2xl font-bold text-pink-300"
-                >
-                  {myName}
-                </motion.div>
+              {/* Names forming heart animation */}
+              <div className="relative w-96 h-80 mx-auto">
+                {/* Names appearing side by side first */}
+                <div className="absolute top-16 left-1/2 transform -translate-x-1/2 flex space-x-8">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, ease: "easeOut" }}
+                    className="text-2xl font-bold text-pink-300"
+                  >
+                    {myName}
+                  </motion.div>
+                  
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
+                    className="text-2xl font-bold text-pink-300"
+                  >
+                    {siblingName}
+                  </motion.div>
+                </div>
                 
-                {/* Second name coming from right */}
-                <motion.div
-                  initial={{ x: 200, opacity: 0 }}
-                  animate={{ x: 50, opacity: 1 }}
-                  transition={{ duration: 2, ease: "easeOut" }}
-                  className="absolute top-20 right-0 text-2xl font-bold text-pink-300"
-                >
-                  {siblingName}
-                </motion.div>
-                
-                {/* Heart formation */}
-                <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 2.5, duration: 1.5, ease: "easeOut" }}
-                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-                >
-                  <svg width="80" height="80" viewBox="0 0 24 24" className="text-pink-500">
-                    <motion.path
-                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                      fill="currentColor"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 1, delay: 3 }}
-                    />
-                  </svg>
-                </motion.div>
-                
-                {/* Names merging into center */}
+                {/* Heart formation using the names */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 4, duration: 1 }}
-                  className="absolute top-32 left-1/2 transform -translate-x-1/2 text-lg font-medium text-white"
+                  transition={{ delay: 2, duration: 2, ease: "easeOut" }}
+                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                 >
-                  {myName} & {siblingName}
+                  {/* Heart shape made with name letters */}
+                  <div className="relative w-40 h-32">
+                    {/* Create heart outline with letters from both names */}
+                    {(myName + siblingName).split('').slice(0, 12).map((letter, index) => {
+                      const heartPositions = [
+                        // Left curve of heart
+                        { x: 20, y: 10 }, { x: 10, y: 20 }, { x: 5, y: 35 },
+                        // Bottom point
+                        { x: 20, y: 50 }, { x: 35, y: 60 }, { x: 50, y: 50 },
+                        // Right curve of heart
+                        { x: 65, y: 35 }, { x: 70, y: 20 }, { x: 60, y: 10 },
+                        // Top curves
+                        { x: 45, y: 5 }, { x: 35, y: 8 }, { x: 25, y: 5 }
+                      ];
+                      
+                      const position = heartPositions[index] || { x: 35, y: 30 };
+                      
+                      return (
+                        <motion.span
+                          key={index}
+                          initial={{ opacity: 0, scale: 0, rotate: 180 }}
+                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                          transition={{ 
+                            delay: 2.5 + (index * 0.1), 
+                            duration: 0.5,
+                            type: "spring",
+                            stiffness: 200
+                          }}
+                          className="absolute text-lg font-bold text-pink-400"
+                          style={{
+                            left: `${position.x}%`,
+                            top: `${position.y}%`,
+                            transform: 'translate(-50%, -50%)'
+                          }}
+                        >
+                          {letter.toUpperCase()}
+                        </motion.span>
+                      );
+                    })}
+                    
+                    {/* Glowing heart background */}
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 0.3 }}
+                      transition={{ delay: 3.5, duration: 1 }}
+                      className="absolute inset-0 flex items-center justify-center"
+                    >
+                      <svg width="120" height="120" viewBox="0 0 24 24" className="text-pink-500">
+                        <path
+                          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                          fill="currentColor"
+                          opacity="0.2"
+                        />
+                      </svg>
+                    </motion.div>
+                  </div>
+                </motion.div>
+                
+                {/* Final combined names below heart */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 4.5, duration: 1 }}
+                  className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-xl font-medium text-white"
+                >
+                  {myName} ♥ {siblingName}
                 </motion.div>
               </div>
               
