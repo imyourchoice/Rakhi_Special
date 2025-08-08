@@ -51,32 +51,35 @@ type AppState = 'input' | 'loading' | 'photos' | 'greeting';
 type RelationType = 'brother' | 'sister';
 
 export default function Home() {
-  const [userName, setUserName] = useState('');
+  const [myName, setMyName] = useState('');
+  const [siblingName, setSiblingName] = useState('');
   const [relation, setRelation] = useState<RelationType>('sister');
   const [currentState, setCurrentState] = useState<AppState>('input');
   const [visiblePhotos, setVisiblePhotos] = useState<number[]>([]);
   const [selectedQuote, setSelectedQuote] = useState('');
   const [showFallingPhotos, setShowFallingPhotos] = useState(false);
+  const [showHeartAnimation, setShowHeartAnimation] = useState(false);
 
 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (userName.trim()) {
+    if (myName.trim() && siblingName.trim()) {
       // Select random quote based on relation (opposite logic for greeting context)
       const quotes = relation === 'brother' ? sisterQuotes : brotherQuotes;
       const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
       setSelectedQuote(randomQuote);
       
-
-      
       setCurrentState('loading');
       
-      // Show loading for 4 seconds, then photos
+      // Start heart animation immediately
+      setShowHeartAnimation(true);
+      
+      // Show loading for 6 seconds, then photos
       setTimeout(() => {
         setCurrentState('photos');
         startPhotoSequence();
-      }, 4000);
+      }, 6000);
     }
   };
 
@@ -100,11 +103,13 @@ export default function Home() {
 
   const resetApp = () => {
     setCurrentState('input');
-    setUserName('');
+    setMyName('');
+    setSiblingName('');
     setRelation('sister');
     setVisiblePhotos([]);
     setSelectedQuote('');
     setShowFallingPhotos(false);
+    setShowHeartAnimation(false);
   };
 
   // Generate falling photos with random positions and timing
@@ -152,12 +157,21 @@ export default function Home() {
               >
                 <Input
                   type="text"
-                  value={userName}
-                  onChange={(e) => setUserName(e.target.value)}
-                  placeholder="Enter Your Brother/Sister Name"
+                  value={myName}
+                  onChange={(e) => setMyName(e.target.value)}
+                  placeholder="Enter Your Name"
                   className="w-full px-6 py-4 bg-transparent border-2 border-pink-400 rounded-full text-white placeholder-gray-400 text-center text-lg font-light focus:outline-none focus:border-pink-300 transition-all duration-300"
                   maxLength={50}
                   autoFocus
+                />
+                
+                <Input
+                  type="text"
+                  value={siblingName}
+                  onChange={(e) => setSiblingName(e.target.value)}
+                  placeholder={`Enter Your ${relation === 'brother' ? 'Brother' : 'Sister'}'s Name`}
+                  className="w-full px-6 py-4 bg-transparent border-2 border-pink-400 rounded-full text-white placeholder-gray-400 text-center text-lg font-light focus:outline-none focus:border-pink-300 transition-all duration-300"
+                  maxLength={50}
                 />
                 
                 {/* Brother/Sister Toggle */}
@@ -190,7 +204,7 @@ export default function Home() {
           </motion.div>
         )}
 
-        {/* Loading Screen */}
+        {/* Loading Screen with Heart Animation */}
         {currentState === 'loading' && (
           <motion.div
             key="loading"
@@ -198,26 +212,75 @@ export default function Home() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            className="min-h-screen flex items-center justify-center px-4"
+            className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
           >
-            <div className="text-center space-y-8">
+            <div className="text-center space-y-12 relative z-10">
               <motion.h2 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="text-2xl md:text-3xl text-pink-400 font-light"
               >
-                Creating your special greeting...
+                Creating your special bond...
               </motion.h2>
               
+              {/* Names merging into heart animation */}
+              <div className="relative w-80 h-60 mx-auto">
+                {/* First name coming from left */}
+                <motion.div
+                  initial={{ x: -200, opacity: 0 }}
+                  animate={{ x: -50, opacity: 1 }}
+                  transition={{ duration: 2, ease: "easeOut" }}
+                  className="absolute top-20 left-0 text-2xl font-bold text-pink-300"
+                >
+                  {myName}
+                </motion.div>
+                
+                {/* Second name coming from right */}
+                <motion.div
+                  initial={{ x: 200, opacity: 0 }}
+                  animate={{ x: 50, opacity: 1 }}
+                  transition={{ duration: 2, ease: "easeOut" }}
+                  className="absolute top-20 right-0 text-2xl font-bold text-pink-300"
+                >
+                  {siblingName}
+                </motion.div>
+                
+                {/* Heart formation */}
+                <motion.div
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 2.5, duration: 1.5, ease: "easeOut" }}
+                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                >
+                  <svg width="80" height="80" viewBox="0 0 24 24" className="text-pink-500">
+                    <motion.path
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                      fill="currentColor"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 1, delay: 3 }}
+                    />
+                  </svg>
+                </motion.div>
+                
+                {/* Names merging into center */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 4, duration: 1 }}
+                  className="absolute top-32 left-1/2 transform -translate-x-1/2 text-lg font-medium text-white"
+                >
+                  {myName} & {siblingName}
+                </motion.div>
+              </div>
+              
+              {/* Thread connecting animation */}
               <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                className="w-20 h-20 mx-auto"
-              >
-                <div className="w-20 h-20 border-4 border-pink-500 border-t-transparent rounded-full flex items-center justify-center">
-                  <Gift className="w-8 h-8 text-pink-400" />
-                </div>
-              </motion.div>
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: 5, duration: 1 }}
+                className="w-32 h-1 bg-gradient-to-r from-pink-500 to-orange-500 mx-auto rounded-full origin-center"
+              />
             </div>
           </motion.div>
         )}
@@ -407,8 +470,8 @@ export default function Home() {
                 <h1 className="font-playfair text-3xl md:text-4xl text-white font-bold leading-tight">
                   Happy<br />
                   Raksha<br />
-                  Bandhan,<br />
-                  {userName}!
+                  Bandhan<br />
+                  {myName} & {siblingName}!
                 </h1>
               </motion.div>
               
