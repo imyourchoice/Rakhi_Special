@@ -223,127 +223,60 @@ export default function Home() {
                 Creating your special bond...
               </motion.h2>
               
-              {/* Names moving to form heart animation - Mobile optimized */}
-              <div className="relative w-full max-w-sm h-96 mx-auto px-4">
-                <svg width="100%" height="400" viewBox="0 0 320 400" className="absolute inset-0" preserveAspectRatio="xMidYMid meet">
-                  <defs>
-                    <linearGradient id="heartThreadGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#ec4899" />
-                      <stop offset="50%" stopColor="#f97316" />
-                      <stop offset="100%" stopColor="#8b5cf6" />
-                    </linearGradient>
-                  </defs>
-                  
-                  {/* Left name moving animation - slower and mobile friendly */}
-                  <motion.text
-                    className="text-lg md:text-2xl font-bold fill-pink-300"
-                    textAnchor="middle"
-                    initial={{ x: 100, y: 100, opacity: 0 }}
-                    animate={{ 
-                      x: [100, 100, 60, 100, 140, 160],
-                      y: [100, 100, 320, 260, 180, 120],
-                      opacity: [0, 1, 1, 1, 1, 0]
-                    }}
-                    transition={{ 
-                      duration: 10,
-                      times: [0, 0.2, 0.4, 0.6, 0.8, 1],
-                      ease: "easeInOut"
-                    }}
-                  >
-                    {myName}
-                  </motion.text>
-                  
-                  {/* Right name moving animation - slower and mobile friendly */}
-                  <motion.text
-                    className="text-lg md:text-2xl font-bold fill-pink-300"
-                    textAnchor="middle"
-                    initial={{ x: 220, y: 100, opacity: 0 }}
-                    animate={{ 
-                      x: [220, 220, 260, 220, 180, 160],
-                      y: [100, 100, 320, 260, 180, 120],
-                      opacity: [0, 1, 1, 1, 1, 0]
-                    }}
-                    transition={{ 
-                      duration: 10,
-                      delay: 0.5,
-                      times: [0, 0.2, 0.4, 0.6, 0.8, 1],
-                      ease: "easeInOut"
-                    }}
-                  >
-                    {siblingName}
-                  </motion.text>
-                  
-                  {/* Heart shape forming from movement paths - slower */}
-                  <motion.path
-                    stroke="url(#heartThreadGradient)"
-                    strokeWidth="3"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeDasharray="6,3"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ 
-                      pathLength: 1, 
-                      opacity: 1,
-                      d: [
-                        "M100 260 L220 260",
-                        "M100 240 Q160 220, 220 240",
-                        "M110 220 Q160 180, 210 220",
-                        "M120 200 Q160 160, 200 200 Q220 220, 200 240 Q180 260, 160 270 Q140 260, 120 240 Q100 220, 120 200",
-                        "M160 270 C140 250, 110 220, 110 190 C110 160, 140 140, 160 160 C165 150, 175 150, 180 160 C200 140, 230 160, 230 190 C230 220, 200 250, 160 270 Z"
-                      ]
-                    }}
-                    transition={{ 
-                      duration: 8,
-                      delay: 4,
-                      times: [0, 0.15, 0.3, 0.6, 1],
-                      ease: "easeInOut"
-                    }}
-                  />
-                  
-                  {/* Heart fill animation - slower */}
-                  <motion.path
-                    d="M160 270 C140 250, 110 220, 110 190 C110 160, 140 140, 160 160 C165 150, 175 150, 180 160 C200 140, 230 160, 230 190 C230 220, 200 250, 160 270 Z"
-                    fill="url(#heartThreadGradient)"
-                    fillOpacity="0.3"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 2, delay: 11, ease: "easeOut" }}
-                  />
-                  
-                  {/* Inner heart details - slower */}
-                  <motion.path
-                    d="M160 265 C145 245, 115 215, 115 185 C115 165, 140 150, 160 165 C165 155, 175 155, 180 165 C200 150, 225 165, 225 185 C225 215, 195 245, 160 265"
-                    stroke="#f472b6"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeDasharray="4,2"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.8 }}
-                    transition={{ duration: 2, delay: 12, ease: "easeInOut" }}
-                  />
-                  
-                  {/* Thread weaving inside heart - slower */}
-                  <motion.path
-                    d="M140 200 Q160 215, 180 200 M140 220 Q160 235, 180 220 M150 240 Q160 250, 170 240"
-                    stroke="#ec4899"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.9 }}
-                    transition={{ duration: 2, delay: 13, ease: "easeInOut" }}
-                  />
-                </svg>
-                
-                {/* Final combined names below heart */}
+              {/* Simple magic animation */}
+              <div className="relative w-full max-w-sm h-40 mx-auto flex items-center justify-center">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 14, duration: 1 }}
-                  className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-lg md:text-xl font-medium text-white text-center"
+                  className="text-4xl"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ 
+                    opacity: [0, 1, 1, 0],
+                    scale: [0.5, 1.2, 1, 1.5],
+                    rotate: [0, 180, 360, 720]
+                  }}
+                  transition={{ 
+                    duration: 3,
+                    times: [0, 0.3, 0.7, 1],
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
                 >
-                  {myName} ♥ {siblingName}
+                  ✨
+                </motion.div>
+                
+                <motion.div
+                  className="absolute text-2xl"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ 
+                    opacity: [0, 1, 0],
+                    x: [-20, 20, 40],
+                    y: [0, -10, -20]
+                  }}
+                  transition={{ 
+                    duration: 2,
+                    delay: 0.5,
+                    repeat: Infinity,
+                    ease: "easeOut"
+                  }}
+                >
+                  💫
+                </motion.div>
+                
+                <motion.div
+                  className="absolute text-2xl"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ 
+                    opacity: [0, 1, 0],
+                    x: [20, -20, -40],
+                    y: [0, -10, -20]
+                  }}
+                  transition={{ 
+                    duration: 2,
+                    delay: 1,
+                    repeat: Infinity,
+                    ease: "easeOut"
+                  }}
+                >
+                  🌟
                 </motion.div>
               </div>
               
